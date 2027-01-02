@@ -1,0 +1,38 @@
+name: Personal Build
+
+on:
+  push:
+    branches: [personal-build]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: personal-test
+      - name: Run affected tests
+        run: |
+          cargo test --locked -p rf-i18n --lib
+          cargo test --locked -p rf-settings --lib
+          cargo test --locked -p rf-win --lib -- dock::hyperisland sysstatus::bluetooth sysstatus::toggles
+          cargo test --locked -p rf-app --lib -- sidebar_tree settings_spec dock_page dock::control dock::hyperisland settings::dock_tests settings_view::search_tests i18n_en
+
+  build-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: personal-release-x64
+      - name: Release build (rustyfiles.exe)
+        run: cargo build --locked --release -p rf-app --bin rustyfiles
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rustyfiles-x64
+          path: target/release/rustyfiles.exe
+          if-no-files-found: error
