@@ -2982,6 +2982,8 @@ pub const EN: &[(&str, &str)] = &[
     ("Tam ekran bir oyun ya da uygulama öndeyken yeni bir şarkı başladığında HyperIsland açılmaz; tam ekrandan çıkınca şarkı bildirimleri yine görünür.", "Do not pop up HyperIsland when a new song starts over a full-screen game or app; song alerts still show outside full screen."),
     ("HyperIsland görünme süresi", "HyperIsland display duration"),
     ("HyperIsland uyarılarının ekranda ne kadar süre kalacağını ayarlar. Varsayılan, her uyarının kendi süresini korur.", "Sets how long HyperIsland alerts stay on screen. Default keeps each alert's own duration."),
+    ("Tam ekranda HyperIsland'ı gizle", "Hide HyperIsland in full screen"),
+    ("Tam ekran bir oyun ya da uygulama öndeyken HyperIsland hiç açılmaz; tam ekrandan çıkınca uyarılar yeniden görünür.", "Hides all HyperIsland alerts while a full-screen game or app is in front; alerts show again after leaving full screen."),
     ("HyperIsland kapalı: bu ayar yalnızca HyperIsland açıkken işe yarar.", "HyperIsland is off: this setting only does something while HyperIsland is on."),
     ("Ses, parlaklık, kulaklık, şarj aleti, klavye dili ya da bir USB sürücü değişince orta adanın üstünde bir kapsül belirip bunu gösterir.", "When the volume, brightness, a headset, the charger, the keyboard language or a USB drive changes, a capsule above the middle island shows it."),
     ("Simge üzerinde pencere önizlemesi", "Window previews on icons"),
